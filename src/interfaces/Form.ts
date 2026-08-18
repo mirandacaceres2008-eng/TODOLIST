@@ -3,13 +3,13 @@ export type Priority = 'Alta' | 'Media' | 'Baja'
 
 //2. Definir la estructura del formulario
 export interface TodoForm{
-    Titulo: string
-    Prioridad: Priority
+    titulo: string
+    prioridad: Priority
 }
 
 //3. Definir la estructura de cada todo
 export interface Todo{
-    id: number
+    id: string
     titulo: string
     prioridad: Priority
     completada: boolean

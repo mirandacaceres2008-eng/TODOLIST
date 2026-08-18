@@ -5,40 +5,24 @@ import type {TodoForm, Todo} from './interfaces/Form'
 
   const App = () => {
 
-  /*datos internos del componente */
-  // Enaganchar(hook) la variable contador a el componente
-  // useState: Hook que permite crear Un Estado (variable reactiva)
-  const[contador , setContador] 
-                = useState<Number>(10)
+  
   
  //Estado para el formulario
   const [formulario, setFormulario] =
                     useState<TodoForm>({
-                      Titulo: '',
-                      Prioridad: 'Baja'
+                      titulo: '',
+                      prioridad: 'Baja'
                     })
   const[listaTodo , setListaTodo] = 
                 useState<Todo[]>([])
 
-/*funcion para incrementar la variable */
-const incrementar =() => {
-  //funcion del State para modificar o asignar valor al estado
-  //para evitar la perdida del dato
-  //se trabaja con una funcion reductora
-  //prev: tomar el dato anterior del estado
-  setContador((prev) => (prev + 1))
-
-}
-const decrementar = () => {
-  setContador((prev) => (prev - 1))
-}
 
   // funcion para tratar el form
   const inputChange = (event:ChangeEvent<HTMLInputElement> |
                             ChangeEvent<HTMLSelectElement>) => {
     //separar:nombre del control valor en dos variables.
     const {name , value } = event.target
-    console.log(`${name} - ${value}`)
+  
 
     //asignar los valores del formulario al estado:
 
@@ -52,60 +36,178 @@ const decrementar = () => {
 
 //function para tratar el submit
   const envioForm=(event:any) => {
+    //  quitar el comportamiento por defecto del form submit
     event.preventDefault()
 
     //establecer el atributo: completada a la tarea del Formulario
     const Tarea: Todo = {
+      //UUID: es un tipo de dato ID unico y niversal
+      id: crypto.randomUUID(),
       ...formulario,
         completada: false
     }
     //spread: separar cada todo en el arreglo, volverlo a unir en otro arreglo pero en el nuevo TODO 
     setListaTodo([...listaTodo , Tarea])
-  
+    //cambiar el estado del formulario a vacio
+    setFormulario({
+      titulo: "",
+      prioridad: "Baja"
+    })
   }
+
   return (
     <>
-    <div>Mis quehaceres</div>
-    <p>{contador}</p>
-    <button onClick={incrementar}>Incrementar contador</button>
-    <button onClick={decrementar}>Decrementar contador</button>
+  
     {/*el formulario para registro del nuevo todo*/}
-    <section>
-      <h2>Registro de nueva tarea</h2>
-      <form onSubmit={envioForm}>
-        {/*un div por cada control de form */}
-        <div>
-          {/*cada control tendra un label y un input*/}
-          <label>Titulo: </label>
-          <input 
-                type="text" 
-                id= "Titulo"
-                placeholder='p.ej revisar el github'
-                name='Titulo'
-                onChange={ inputChange }
+   <section>
+  <h2 style={{
+    textAlign: 'center',
+    color: '#020202',
+    marginBottom: '20px'
+  }}>
+    Registro de nueva tarea
+  </h2>
 
-          />
-        </div>
-        <div>
-          <label htmlFor=''>Prioridad: </label>
-          <select 
-            id="Prioridad"
-            name='Prioridad'
-            onChange={
-              inputChange
-            }    
-          >
-            <option value="Alta">Alta</option>
-            <option value="Media">Media</option>
-            <option value="Baja">Baja</option>
-          </select>
-        </div>
-        <div>
-          <button type='submit'>
-            Crear ToDo
-          </button>
-        </div>
-      </form>
+  <form 
+    onSubmit={envioForm} 
+    style={{
+      width: '400px',
+      margin: '0 auto',
+      padding: '25px',
+      backgroundColor: '#199bd8',
+      borderRadius: '20px',
+      boxShadow: '9 15px 20px rgba(3, 3, 3, 0.2)'
+    }}
+  >
+
+    {/* un div por cada control de form */}
+    <div style={{
+      marginBottom: '15px'
+    }}>
+
+      {/* cada control tendra un label y un input */}
+      <label 
+        style={{
+          display: 'block',
+          marginBottom: '5px',
+          fontWeight: 'bold',
+          color: "#ffffff"
+        }}
+      >
+        Titulo:
+      </label>
+
+      <input 
+        type="text" 
+        id="titulo"
+        placeholder="p.ej revisar el github"
+        name="titulo"
+        onChange={inputChange}
+        value={formulario.titulo}
+        style={{
+          width: '100%',
+          padding: '10px',
+          border: '1px solid hsl(0, 16%, 10%)',
+          borderRadius: '5px',
+          boxSizing: 'border-box'
+        }}
+      />
+    </div>
+
+    <div style={{
+      marginBottom: '20px'
+    }}>
+
+      <label 
+        htmlFor="prioridad"
+        style={{
+          display: 'block',
+          marginBottom: '5px',
+          fontWeight: 'bold',
+          color: "#ffffff"
+        }}
+      >
+        Prioridad:
+      </label>
+
+      <select 
+        id="prioridad"
+        name="prioridad"
+        onChange={inputChange}
+        value={formulario.prioridad}
+        style={{
+          width: '100%',
+          padding: '10px',
+          border: '1px solid #ccc',
+          borderRadius: '5px',
+          backgroundColor: 'white'
+        }}
+      >
+        <option value="Alta">Alta</option>
+        <option value="Media">Media</option>
+        <option value="Baja">Baja</option>
+      </select>
+    </div>
+
+    <div>
+      <button 
+        type="submit"
+        style={{
+          width: '100%',
+          padding: '12px',
+          backgroundColor: '#152341',
+          color: 'white',
+          border: 'none',
+          borderRadius: '5px',
+          fontSize: '16px',
+          fontWeight: 'bold',
+          cursor: 'pointer'
+        }}
+      >
+        Crear ToDo
+      </button>
+    </div>
+
+  </form>
+</section>
+        <section>
+            <h1> Mis Tareas </h1>
+            <table className='blueTable'>
+              <thead>
+                <tr>
+                  <th>id</th>
+                  <th>titulo</th>
+                  <th>prioridad</th>
+                  <th>completada</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  listaTodo.map((todo: Todo)=>(
+                    <tr>
+                        <td>{ todo.id }</td>
+                        <td>{ todo.titulo }</td>
+                        <td>{ todo.prioridad }</td>
+                        {/*
+                          oprador ternario: ?:
+                        */}
+                        <td>{ (todo.completada) ===true ? 
+                                         <span style ={ 
+                                                        { 
+                                                          color:"rgb(58, 88, 172)", 
+                                                          backgroundColor:"aqua" 
+                                                        }
+                                                      }>si</span> :
+                                         <span style ={{ color: "rgb(92, 70, 187)", backgroundColor:"aqua" }}>
+                                          no 
+                                         </span>
+                            }</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+              <tfoot></tfoot>
+            </table>
     </section>
   
     </>
