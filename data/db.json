@@ -1,0 +1,71 @@
+{
+  "todos": [
+    {
+      "id": "1",
+      "titulo": "Tarea 1",
+      "prioridad": "Alta",
+      "completada": false
+    },
+    {
+      "id": "2",
+      "titulo": "Tarea 2",
+      "prioridad": "Media",
+      "completada": true
+    },
+    {
+      "titulo": "sample",
+      "prioridad": "Alta",
+      "completada": true,
+      "id": "DTjM94qrXtM"
+    },
+    {
+      "titulo": "sample",
+      "prioridad": "Alta",
+      "completada": true,
+      "id": "xt_lhmqLoTY"
+    },
+    {
+      "titulo": "Ejemplo mil",
+      "prioridad": "Alta",
+      "completada": true,
+      "id": "7w8CBbaRoG0"
+    },
+    {
+      "titulo": "Ejemplo 2000",
+      "prioridad": "Alta",
+      "completada": false,
+      "id": "xn0To8zqXmA"
+    },
+    {
+      "id": "L6u4QXCEmd0",
+      "titulo": "recoger mis aguas",
+      "prioridad": "Media",
+      "completada": false
+    },
+    {
+      "id": "6Dzp3gqISr4",
+      "titulo": "",
+      "prioridad": "Baja",
+      "completada": false
+    },
+    {
+      "id": "jc5zFd4_jKk",
+      "titulo": "recoger mis aguas",
+      "prioridad": "Media",
+      "completada": false
+    },
+    {
+      "id": "-UJ7I0PzolA",
+      "titulo": "recoger tarea",
+      "prioridad": "Alta",
+      "completada": false
+    },
+    {
+      "id": "sR5SYPHiQ4U",
+      "titulo": "examen 1",
+      "prioridad": "Alta",
+      "completada": false
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

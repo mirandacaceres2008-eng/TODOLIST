@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 //subcomponentes
 import ListTodo from './components/ListTodo'
 import type { Priority, Todo } from './interfaces/Form'
 import FormTodo from './components/FormTodo'
+import { consultarTodosAxios, crearTodoAxios } from './services/TodoService'
 
 
   const App = () => {
@@ -11,10 +12,23 @@ import FormTodo from './components/FormTodo'
   const[listaTodo , setListaTodo] = 
                 useState<Todo[]>([])
 
+  //useEffect: hook: método para controlar el ciclo de vida del componente
+  //Controlar lo que pase cuando se carga el componente(App) por primera vez
+
+  useEffect(() => {
+    const consultar = async() => {
+      //llame al servicio para traer datos
+      const datos = await consultarTodosAxios()
+      //cargar el estado con los datos traidos
+      setListaTodo(datos)
+    }
+    consultar()
+  }, [])
+
   //crear función para añadir nueva tarea a listaTodo 
   // pero de manera aislada, que no tenga nada que ver con el form
   //Necesita los atributos de la nueva tarea como parámetros
-  const addToDo = ( titulo: string, 
+  const addToDo = async ( titulo: string, 
                     prioridad: Priority ) => {
       //nueva tarea
       const Tarea: Todo = {
@@ -24,8 +38,12 @@ import FormTodo from './components/FormTodo'
        prioridad: prioridad,
        completada: false
      }
+
+     //guardar el nuevo todo en la api 
+     const nuevaData = await crearTodoAxios(Tarea)
+
      //poner la nueva tarea en la lista
-     setListaTodo((prev) => [...prev , Tarea])
+     setListaTodo((prev) => [...prev , nuevaData])
   }
 
 
