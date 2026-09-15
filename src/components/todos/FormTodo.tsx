@@ -62,7 +62,7 @@ function FormTodo({addToDo} :FormTodoProps) {
       width: '400px',
       margin: '0 auto',
       padding: '25px',
-      backgroundColor: '#199bd8',
+      backgroundColor: '#5E3A8C',
       borderRadius: '20px',
       boxShadow: '9 15px 20px rgba(3, 3, 3, 0.2)'
     }}

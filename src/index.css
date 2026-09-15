@@ -11,6 +11,7 @@
 
 body{
   font-family: Arial, Helvetica, sans-serif;
+  background-color: #F9F9F9;
 }
 
 /*clase de estilo*/
@@ -20,12 +21,12 @@ body{
 }
 
 /*CSS generator */
-table.blueTable {
-  border: 1px solid #1C6EA4;
-  background-color: #A7EEEA;
-  width: 100%;
-  text-align: center;
-  border-collapse: collapse;
+table.blueTable { 
+  border: 1px solid #8A9A86; 
+  background-color: #faf0e3; 
+  width: 100%; 
+  text-align: center; 
+  border-collapse: collapse; 
 }
 table.blueTable td, table.blueTable th {
   border: 1px solid #AAAAAA;
@@ -37,17 +38,17 @@ table.blueTable tbody td {
 table.blueTable tr:nth-child(even) {
   background: #D0E4F5;
 }
-table.blueTable thead {
-  background: #1C6EA4;
-  background: -moz-linear-gradient(top, #5592bb 0%, #327cad 66%, #1C6EA4 100%);
-  background: -webkit-linear-gradient(top, #5592bb 0%, #327cad 66%, #1C6EA4 100%);
-  background: linear-gradient(to bottom, #5592bb 0%, #327cad 66%, #1C6EA4 100%);
-  border-bottom: 2px solid #444444;
+table.blueTable thead { 
+  background: #8A9A86; 
+  background: -moz-linear-gradient(top, #8A9A86 0%, #8A9A86 66%, #8A9A86 100%); 
+  background: -webkit-linear-gradient(top, #8A9A86 0%, #8A9A86 66%, #8A9A86 100%); 
+  background: linear-gradient(to bottom, #8A9A86 0%, #8A9A86 66%, #8A9A86 100%); 
+  border-bottom: 2px solid #444444; 
 }
 table.blueTable thead th {
   font-size: 15px;
   font-weight: bold;
-  color: #B3FF8A;
+  color: #fdf9f9;
   text-align: center;
   border-left: 2px solid #D0E4F5;
 }
@@ -73,7 +74,7 @@ table.blueTable tfoot .links {
 }
 table.blueTable tfoot .links a{
   display: inline-block;
-  background: #1C6EA4;
+  background: #9B72CF;
   color: #FFFFFF;
   padding: 2px 8px;
   border-radius: 5px;

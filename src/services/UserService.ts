@@ -10,4 +10,12 @@ export const getAllUsers = async() => {
 }
 
 
-export const createUsers = () => {}
+export const createUsers = async(nombre: string, email: string, rol: string) => {
+    const response = await axios.post(API_URL, {
+        nombre: nombre,
+        email: email,
+        rol: rol
+    })
+
+    return response.data
+}

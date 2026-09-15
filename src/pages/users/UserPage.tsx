@@ -3,14 +3,23 @@ import {useState,
 } from 'react'
 import ListUsers from '../../components/users/ListUsers'
 import FormUser from '../../components/users/FormUser'
-import type { IUser } from '../../interfaces/users/IUser'
-import { getAllUsers } from '../../services/UserService'
+import type { IUser, Rol } from '../../interfaces/users/IUser'
+import { getAllUsers, createUsers } from '../../services/UserService'
 
 const UserPage = () => {
     //crear un estado del listado de usuarios
     const [listaUsers,
             setlistaUsers
     ] = useState<IUser[]>([])
+
+     const addUser = async(nombre: string, email: string, rol: Rol) => {
+        const nuevoUsuario = await createUsers(nombre, email, rol)
+
+        setlistaUsers([
+            ...listaUsers,
+            nuevoUsuario
+        ])
+    }
 
     //useEffect: hook: método para controlar el ciclo de vida del componente
       //Controlar lo que pase cuando se carga el componente(App) por primera vez
@@ -26,7 +35,7 @@ const UserPage = () => {
     
   return (
     <>
-        <FormUser />
+        <FormUser addUser={addUser} />
         <ListUsers u={listaUsers}/>
     </>
   )
