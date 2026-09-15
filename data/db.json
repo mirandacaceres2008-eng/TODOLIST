@@ -67,5 +67,25 @@
       "completada": false
     }
   ],
+  "users": [
+    {
+      "id": "1",
+      "nombre": "Emily Miranda",
+      "email": "mirandacaceres2008@gmail.com",
+      "rol": "Admin"
+    },
+    {
+      "id": "1",
+      "nombre": "Ana Bernal",
+      "email": "bernalanam2@gmail.com",
+      "rol": "Dev"
+    },
+    {
+      "nombre": "Ana Rivera",
+      "email": "ar@gmail.com",
+      "rol": "Dev",
+      "id": "l9iiVGc3jLg"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

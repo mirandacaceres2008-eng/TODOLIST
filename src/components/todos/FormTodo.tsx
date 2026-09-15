@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ChangeEvent } from 'react'
-import type { Priority, TodoForm } from '../interfaces/Form'
+import type { Priority, TodoForm } from '../../interfaces/todos/Form'
 
 //interface en la cual definimos un prop funcion
 interface FormTodoProps{

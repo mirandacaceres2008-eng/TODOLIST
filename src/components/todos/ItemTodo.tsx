@@ -1,5 +1,5 @@
 import React from 'react'
-import type { Todo } from '../interfaces/Form'
+import type { Todo } from '../../interfaces/todos/Form'
 
 interface ItemTodoProps{
     t: Todo
